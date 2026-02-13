@@ -1,0 +1,391 @@
+:root {
+    --primary-color: #ff4d6d;
+    --secondary-color: #ff8fa3;
+    --accent-color: #fff0f3;
+    --text-color: #590d22;
+    --glass-bg: rgba(255, 255, 255, 0.25);
+    --glass-border: 1px solid rgba(255, 255, 255, 0.3);
+    --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    --font-heading: 'Pacifico', cursive;
+    --font-body: 'Outfit', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-body);
+    color: var(--text-color);
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #a6c1ee 100%);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    overflow-x: hidden;
+    min-height: 100vh;
+    width: 100vw;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.center-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: var(--font-heading);
+    font-size: clamp(3.5rem, 10vw, 7rem); /* Fluid typography */
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    text-align: center;
+    width: 100%;
+    z-index: 10;
+    pointer-events: none;
+    user-select: none;
+    padding: 0 20px;
+    line-height: 1.1;
+    /* Glassmorphic Text Card Effect (Optional: or just keep text clean) */
+    /* Let's keep text clean but big and beautiful */
+}
+
+@media (max-width: 768px) {
+    /* clamp handles most of it, but ensure padding/spacing is good */
+    .center-text {
+        width: 100%;
+    }
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    color: #fff;
+    font-family: var(--font-body);
+    font-weight: 300;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    z-index: 100;
+    opacity: 0.8;
+    pointer-events: none;
+}
+
+.scroll-mouse {
+    width: 26px;
+    height: 42px;
+    border: 2px solid #fff;
+    border-radius: 20px;
+    position: relative;
+}
+
+.scroll-wheel {
+    width: 4px;
+    height: 8px;
+    background: #fff;
+    border-radius: 2px;
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: scrollWheel 2s infinite;
+}
+
+@keyframes scrollWheel {
+    0% { top: 6px; opacity: 1; }
+    100% { top: 20px; opacity: 0; }
+}
+
+/* Hide the old arrow, use mouse animation */
+.scroll-indicator .arrow { display: none; }
+
+/* Love Letter Section */
+#landing-page {
+    height: 100vh;
+    width: 100vw;
+    position: relative;
+}
+
+#love-letter {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    padding: 50px 20px;
+    box-sizing: border-box;
+}
+
+.scroll-wrapper {
+    position: relative;
+    width: 90%;
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    opacity: 0; /* Hidden initially */
+    transform: scale(0.8);
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+/* Love Letter Section */
+#landing-page {
+    height: 100vh;
+    width: 100vw;
+    position: relative;
+}
+
+#love-letter {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    padding: 80px 20px;
+    box-sizing: border-box;
+    /* Optional: Slight darker overlay for contrast behind glass */
+}
+
+/* Glass Card Container */
+.scroll-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 700px;
+    background: var(--glass-bg);
+    border: var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 40px;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.scroll-wrapper.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Hide old scroll parts */
+.scroll-top, .scroll-bottom { display: none; }
+
+.scroll-content {
+    width: 100%;
+    background: transparent; /* No more parchment */
+    box-shadow: none;
+    overflow: visible;
+    height: auto;
+    display: block;
+    padding: 0;
+}
+
+.scroll-text {
+    font-family: var(--font-body); /* Modern font for body */
+    color: #fff; /* White text on glass */
+    text-align: center;
+    opacity: 1; /* Always visible once card is visible */
+}
+
+.scroll-text h2 {
+    font-family: var(--font-heading);
+    font-size: 3rem;
+    margin-bottom: 30px;
+    color: var(--primary-color);
+    text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.scroll-text p {
+    font-size: 1.25rem;
+    line-height: 1.8;
+    font-weight: 300;
+    margin-bottom: 20px;
+}
+
+.scroll-text p:last-child {
+    font-weight: 600;
+    font-size: 1.5rem;
+    color: var(--secondary-color);
+    margin-top: 40px;
+}
+
+@media (max-width: 768px) {
+    .scroll-wrapper {
+        padding: 30px 20px;
+        width: 100%;
+    }
+    .scroll-text h2 { font-size: 2.5rem; }
+    .scroll-text p { font-size: 1.1rem; }
+}
+
+/* Floating Hearts Background */
+.heart-img {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: -1; /* Behind everything */
+    opacity: 0.6; /* Slight transparency */
+    filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.5));
+    will-change: transform;
+}
+
+/* Black & White Mode Transition */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #000000 0%, #333333 100%);
+    z-index: -2;
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out;
+    pointer-events: none;
+}
+
+body.bw-mode::before {
+    opacity: 1;
+}
+
+/* Grayscale hearts in B&W mode */
+body.bw-mode .heart-img {
+    filter: grayscale(100%) brightness(0.8);
+    transition: filter 1.5s ease-in-out;
+}
+
+/* Eyes Section Styling */
+
+
+#eyes-section, #smile-section, #beauty-section, #thank-you-section {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    padding: 80px 20px;
+    box-sizing: border-box;
+}
+
+#smile-section, #beauty-section, #thank-you-section {
+    /* Backgrounds handled by JS and #dynamic-bg */
+    opacity: 100%;
+}
+
+/* Dynamic Background Overlay */
+#dynamic-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -5; /* Behind content but in front of base gradient/hearts */
+    pointer-events: none;
+    opacity: 0;
+    transition: background-color 1s ease, opacity 1s ease;
+}
+
+#smile-section .scroll-text {
+    /* No longer need hardcode here, can handle via JS class if needed, 
+       but let's keep it simple. If background is gold, we might want dark text. 
+       Let's use a class for that. */
+    transition: color 0.5s ease;
+}
+
+body.text-dark .scroll-text {
+    color: #590d22;
+}
+
+body.text-dark .scroll-text h2 {
+    color: #590d22; /* Override primary color if needed for contrast */
+}
+
+.eyes-img {
+    max-width: 100%;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    margin: 20px 0;
+    transition: transform 0.5s ease;
+}
+
+.eyes-img:hover {
+    transform: scale(1.02);
+}
+
+/* Gift Overlay */
+#gift-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 1s ease, visibility 1s ease;
+}
+
+#gift-overlay.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.gift-content {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 50px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.gift-content h1 {
+    font-family: var(--font-heading);
+    font-size: 3rem;
+    color: var(--text-color);
+    margin-bottom: 30px;
+}
+
+#open-gift-btn {
+    padding: 15px 40px;
+    font-size: 1.5rem;
+    font-family: var(--font-body);
+    background: #fff;
+    color: var(--primary-color);
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+    animation: pulse 2s infinite;
+}
+
+#open-gift-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 25px rgba(255, 77, 109, 0.6);
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 77, 109, 0.7); }
+    70% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(255, 77, 109, 0); }
+    100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 77, 109, 0); }
+}
