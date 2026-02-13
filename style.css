@@ -23,7 +23,8 @@ body {
     background-size: 400% 400%;
     animation: gradientBG 15s ease infinite;
     overflow-x: hidden;
-    min-height: 100vh;
+    min-height: 100vh; /* Fallback */
+    min-height: 100dvh;
     width: 100vw;
 }
 
@@ -39,7 +40,7 @@ body {
     left: 50%;
     transform: translate(-50%, -50%);
     font-family: var(--font-heading);
-    font-size: clamp(3.5rem, 10vw, 7rem); /* Fluid typography */
+    font-size: clamp(2.5rem, 8vw, 6rem); /* Reduced min size for mobile */
     font-weight: 700;
     color: #fff;
     text-shadow: 0 4px 15px rgba(0,0,0,0.2);
@@ -50,14 +51,12 @@ body {
     user-select: none;
     padding: 0 20px;
     line-height: 1.1;
-    /* Glassmorphic Text Card Effect (Optional: or just keep text clean) */
-    /* Let's keep text clean but big and beautiful */
 }
 
 @media (max-width: 768px) {
-    /* clamp handles most of it, but ensure padding/spacing is good */
     .center-text {
         width: 100%;
+        padding: 0 10px;
     }
 }
 
@@ -112,46 +111,19 @@ body {
 /* Love Letter Section */
 #landing-page {
     height: 100vh;
+    height: 100dvh;
     width: 100vw;
     position: relative;
 }
 
 #love-letter {
     min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
     justify-content: center;
     align-items: center;
     position: relative;
-    padding: 50px 20px;
-    box-sizing: border-box;
-}
-
-.scroll-wrapper {
-    position: relative;
-    width: 90%;
-    max-width: 600px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    opacity: 0; /* Hidden initially */
-    transform: scale(0.8);
-    transition: opacity 1s ease, transform 1s ease;
-}
-
-/* Love Letter Section */
-#landing-page {
-    height: 100vh;
-    width: 100vw;
-    position: relative;
-}
-
-#love-letter {
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    position: relative;
-    padding: 80px 20px;
+    padding: 60px 20px; /* Reduced padding */
     box-sizing: border-box;
     /* Optional: Slight darker overlay for contrast behind glass */
 }
@@ -225,11 +197,26 @@ body {
 
 @media (max-width: 768px) {
     .scroll-wrapper {
-        padding: 30px 20px;
+        padding: 30px 15px; /* Reduced padding for mobile */
         width: 100%;
+        backdrop-filter: blur(5px); /* Reduce blur load */
+        -webkit-backdrop-filter: blur(5px);
     }
-    .scroll-text h2 { font-size: 2.5rem; }
-    .scroll-text p { font-size: 1.1rem; }
+    .scroll-text h2 { 
+        font-size: 2rem; /* Smaller heading */
+        margin-bottom: 20px;
+    }
+    .scroll-text p { 
+        font-size: 1rem; 
+        line-height: 1.5;
+    }
+    .scroll-text p:last-child {
+        font-size: 1.2rem;
+        margin-top: 20px;
+    }
+    #love-letter, #eyes-section, #smile-section, #beauty-section, #thank-you-section {
+        padding: 40px 15px;
+    }
 }
 
 /* Floating Hearts Background */
