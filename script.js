@@ -1,8 +1,8 @@
-const NUM_HEARTS = 50; // Increased count for better background coverage
+const NUM_HEARTS = 40; // Increased count for better background coverage
 
 function createHeart() {
     const heart = document.createElement('img');
-    heart.src = 'img/heart.png';
+    heart.src = 'img/heart.svg';
     heart.classList.add('heart-img');
     document.body.appendChild(heart);
 
